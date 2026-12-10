@@ -17,6 +17,12 @@ services:
     networks:
       - shared-network
     restart: unless-stopped
+    # The app leaks SQLite connections; 1024 descriptors ran out after ~20h and
+    # the server stopped accepting connections. This only buys time, see NOTES.md.
+    ulimits:
+      nofile:
+        soft: 8192
+        hard: 8192
 
   openterminal:
     image: ghcr.io/open-webui/open-terminal
