@@ -1,6 +1,9 @@
 services:
   openwebui:
-    build: .
+    build:
+      context: .
+      args:
+        OPENWEBUI_IMAGE: open-webui-voice:local
     container_name: open-webui-local
     ports:
       - "8080:8080"

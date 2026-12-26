@@ -1,4 +1,5 @@
-FROM ghcr.io/open-webui/open-webui:main
+ARG OPENWEBUI_IMAGE=ghcr.io/open-webui/open-webui:main
+FROM ${OPENWEBUI_IMAGE}
 
 # Install system dependencies required by pytesseract (OCRed text in PDFs)
 # and curl (for downloading official pandoc binary)

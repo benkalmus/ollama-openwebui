@@ -1,10 +1,12 @@
-#! /bin/bash
-set -o pipefail
+#!/bin/bash
+set -euo pipefail
 
-# pulls latest image of openwebui
-# restarts container
-docker pull ghcr.io/open-webui/open-webui:main &&
-    docker compose down &&
-    docker compose up -d
+# Rebuild the patched Open WebUI source image, then rebuild and restart the local image.
+cd ~/repos/open-webui
+git pull --ff-only
+docker build -t open-webui-voice:local .
 
-# TODO: run on cron and automatically update if there's a new latest version
+cd ~/repos/ollama-openwebui
+docker compose build
+docker compose down
+docker compose up -d
