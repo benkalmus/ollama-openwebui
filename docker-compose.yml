@@ -16,6 +16,7 @@ services:
       - OPENAI_API_KEY=none
       - WHISPER_MODEL_AUTO_UPDATE=true
       - BYPASS_MODEL_ACCESS_CONTROL=true
+      - WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key
     networks:
       - shared-network
     restart: unless-stopped
