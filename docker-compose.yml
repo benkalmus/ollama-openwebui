@@ -5,8 +5,6 @@ services:
       args:
         OPENWEBUI_IMAGE: open-webui-voice:local
     container_name: open-webui-local
-    ports:
-      - "8080:8080"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -37,8 +35,9 @@ services:
     volumes:
       - open-terminal:/home/user
     environment:
-      - OPEN_TERMINAL_API_KEY=sk-8117d4b7-2c7e-4ec4-afe6-8130d10c379c
+      - OPEN_TERMINAL_API_KEY=${OPEN_TERMINAL_API_KEY}
       - OPEN_TERMINAL_MULTI_USER=true
+    env_file: .env
     networks:
       - shared-network
     restart: unless-stopped
